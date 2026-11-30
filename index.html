@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Konya Anadolu İmam Hatip Lisesi — Sanal Tur</title>
+  <link rel="stylesheet" href="assets/pannellum/pannellum.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="panorama" aria-label="360 Derece Sanal Tur"></div>
+
+  <!-- Sol Üst Belirgin Bölümler Butonu -->
+  <button id="btnMenuTop" class="menu-top-btn" type="button" aria-expanded="false" aria-controls="thumbDrawer">
+    <span class="menu-top-icon" aria-hidden="true">&#9776;</span>
+    <span>Bölümler (<span id="sceneCount">20</span>)</span>
+  </button>
+
+  <!-- Üst Sahne Başlığı -->
+  <header id="sceneBadge" class="scene-badge" aria-live="polite">
+    <span class="badge-school">Konya Anadolu İmam Hatip Lisesi</span>
+    <span id="sceneTitle" class="badge-scene">Yükleniyor...</span>
+  </header>
+
+  <!-- Sol Açılır Küçük Resim Çekmecesi -->
+  <aside id="thumbDrawer" class="thumb-drawer" aria-label="Sahneler">
+    <div class="drawer-header">
+      <span>Sanal Tur Bölümleri</span>
+      <button id="drawerClose" class="drawer-close" type="button" title="Kapat" aria-label="Menüyü Kapat">&times;</button>
+    </div>
+    <div id="thumbList" class="thumb-list"></div>
+    <button id="drawerToggle" class="drawer-strap" type="button" title="Bölümleri Aç / Kapat" aria-expanded="false">
+      <img id="drawerArrow" src="graphics/arrow.png" alt="Bölümler" />
+    </button>
+  </aside>
+
+  <!-- Alt Kontrol Çubuğu (Orijinal menu0.png - menu12.png İkonları) -->
+  <nav id="controlBar" class="control-bar" aria-label="Sanal Tur Kontrolleri">
+    <button class="ctrl-btn" data-action="in" title="Yakınlaş" style="background-image:url('graphics/menu/menu0.png')"></button>
+    <button class="ctrl-btn" data-action="out" title="Uzaklaş" style="background-image:url('graphics/menu/menu1.png')"></button>
+    <button class="ctrl-btn" data-action="left" title="Sola Dön" style="background-image:url('graphics/menu/menu2.png')"></button>
+    <button class="ctrl-btn" data-action="right" title="Sağa Dön" style="background-image:url('graphics/menu/menu3.png')"></button>
+    <button class="ctrl-btn" data-action="up" title="Yukarı Bak" style="background-image:url('graphics/menu/menu4.png')"></button>
+    <button class="ctrl-btn" data-action="down" title="Aşağı Bak" style="background-image:url('graphics/menu/menu5.png')"></button>
+    <button class="ctrl-btn" data-action="home" title="Başlangıç Açısı" style="background-image:url('graphics/menu/menu6.png')"></button>
+    <button id="btnFsOpen" class="ctrl-btn" data-action="openfs" title="Tam Ekran" style="background-image:url('graphics/menu/menu7.png')"></button>
+    <button id="btnFsClose" class="ctrl-btn hidden" data-action="closefs" title="Tam Ekrandan Çık" style="background-image:url('graphics/menu/menu8.png')"></button>
+    <button id="btnSoundOn" class="ctrl-btn" data-action="soundon" title="Sesi Aç" style="background-image:url('graphics/menu/menu9.png')"></button>
+    <button id="btnSoundOff" class="ctrl-btn hidden" data-action="soundoff" title="Sesi Kapat" style="background-image:url('graphics/menu/menu10.png')"></button>
+    <button id="btnAutoOn" class="ctrl-btn" data-action="autoon" title="Otomatik Dönüşü Başlat" style="background-image:url('graphics/menu/menu11.png')"></button>
+    <button id="btnAutoOff" class="ctrl-btn hidden" data-action="autooff" title="Otomatik Dönüşü Durdur" style="background-image:url('graphics/menu/menu12.png')"></button>
+  </nav>
+
+  <!-- Orijinal Fon Müziği -->
+  <audio id="bgAudio" src="sounds/sound0.mp3" loop preload="metadata"></audio>
+
+  <script src="assets/pannellum/pannellum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

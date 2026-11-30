@@ -1,0 +1,639 @@
+{
+  "tourTitle": "Konya Anadolu İmam Hatip Lisesi — Sanal Tur",
+  "firstScene": "sanaltur0",
+  "sound": "sounds/sound0.mp3",
+  "sceneOrder": [
+    "sanaltur0",
+    "sanaltur1",
+    "sanaltur2",
+    "sanaltur3",
+    "sanaltur4",
+    "sanaltur5",
+    "sanaltur6",
+    "sanaltur7",
+    "sanaltur8",
+    "sanaltur9",
+    "sanaltur10",
+    "sanaltur11",
+    "sanaltur12",
+    "sanaltur13",
+    "sanaltur14",
+    "sanaltur15",
+    "sanaltur16",
+    "sanaltur17",
+    "sanaltur18",
+    "sanaltur19"
+  ],
+  "scenes": {
+    "sanaltur0": {
+      "id": "sanaltur0",
+      "title": "Konya İmam Hatip Lisesi",
+      "thumb": "graphics/sanaltur0_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 952,
+      "cubeResolution": 3806,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot0",
+          "target": "sanaltur1",
+          "text": "A Blok Bahçe",
+          "yaw": 0.101,
+          "pitch": -7.9019
+        }
+      ]
+    },
+    "sanaltur1": {
+      "id": "sanaltur1",
+      "title": "A Blok Bahçe",
+      "thumb": "graphics/sanaltur1_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 953,
+      "cubeResolution": 3809,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot1",
+          "target": "sanaltur0",
+          "text": "Konya İmam Hatip Lisesi",
+          "yaw": 169.714,
+          "pitch": -6.0
+        },
+        {
+          "id": "spot2",
+          "target": "sanaltur2",
+          "text": "Bahçe",
+          "yaw": -94.549,
+          "pitch": -11.6
+        },
+        {
+          "id": "spot3",
+          "target": "sanaltur4",
+          "text": "A Blok Giriş",
+          "yaw": -1.619,
+          "pitch": -2.4051
+        },
+        {
+          "id": "spot4",
+          "target": "sanaltur3",
+          "text": "B Blok",
+          "yaw": 84.264,
+          "pitch": -6.8
+        },
+        {
+          "id": "spot5",
+          "target": "sanaltur16",
+          "text": "Pansiyon",
+          "yaw": -11.776,
+          "pitch": -2.8846
+        }
+      ]
+    },
+    "sanaltur2": {
+      "id": "sanaltur2",
+      "title": "Bahçe",
+      "thumb": "graphics/sanaltur2_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 954,
+      "cubeResolution": 3813,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot6",
+          "target": "sanaltur1",
+          "text": "A Blok Bahçe",
+          "yaw": -106.316,
+          "pitch": -6.7924
+        }
+      ]
+    },
+    "sanaltur3": {
+      "id": "sanaltur3",
+      "title": "B Blok",
+      "thumb": "graphics/sanaltur3_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 955,
+      "cubeResolution": 3820,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot7",
+          "target": "sanaltur1",
+          "text": "A Blok Bahçe",
+          "yaw": -65.442,
+          "pitch": -7.3125
+        },
+        {
+          "id": "spot8",
+          "target": "sanaltur14",
+          "text": "C Blok Bahçe",
+          "yaw": 45.519,
+          "pitch": -7.5938
+        },
+        {
+          "id": "spot9",
+          "target": "sanaltur4",
+          "text": "A Blok Giriş",
+          "yaw": -49.116,
+          "pitch": -6.4688
+        }
+      ]
+    },
+    "sanaltur4": {
+      "id": "sanaltur4",
+      "title": "A Blok Giriş",
+      "thumb": "graphics/sanaltur4_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 953,
+      "cubeResolution": 3812,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot10",
+          "target": "sanaltur16",
+          "text": "Pansiyon",
+          "yaw": -39.364,
+          "pitch": -5.6962
+        },
+        {
+          "id": "spot11",
+          "target": "sanaltur1",
+          "text": "A Blok Bahçe",
+          "yaw": 152.348,
+          "pitch": -10.8211
+        },
+        {
+          "id": "spot12",
+          "target": "sanaltur5",
+          "text": "Müdür Sekreter Odası",
+          "yaw": 49.682,
+          "pitch": -10.9367
+        },
+        {
+          "id": "spot13",
+          "target": "sanaltur7",
+          "text": "A Blok Koridor",
+          "yaw": -117.391,
+          "pitch": -9.7654
+        },
+        {
+          "id": "spot14",
+          "target": "sanaltur11",
+          "text": "Konferans Salonu",
+          "yaw": -40.295,
+          "pitch": -13.2809
+        },
+        {
+          "id": "spot15",
+          "target": "sanaltur12",
+          "text": "Sınıf",
+          "yaw": -5.836,
+          "pitch": -8.21
+        },
+        {
+          "id": "spot16",
+          "target": "sanaltur8",
+          "text": "A Blok Etüt Salonu",
+          "yaw": -106.786,
+          "pitch": -9.4433
+        }
+      ]
+    },
+    "sanaltur5": {
+      "id": "sanaltur5",
+      "title": "Müdür Sekreter Odası",
+      "thumb": "graphics/sanaltur5_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 957,
+      "cubeResolution": 3828,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot17",
+          "target": "sanaltur4",
+          "text": "A Blok Giriş",
+          "yaw": -167.807,
+          "pitch": -29.5668
+        },
+        {
+          "id": "spot18",
+          "target": "sanaltur6",
+          "text": "Müdür Odası",
+          "yaw": -33.048,
+          "pitch": -8.1227
+        }
+      ]
+    },
+    "sanaltur6": {
+      "id": "sanaltur6",
+      "title": "Müdür Odası",
+      "thumb": "graphics/sanaltur6_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 953,
+      "cubeResolution": 3811,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot19",
+          "target": "sanaltur5",
+          "text": "Müdür Sekreter Odası",
+          "yaw": 69.231,
+          "pitch": -6.6443
+        }
+      ]
+    },
+    "sanaltur7": {
+      "id": "sanaltur7",
+      "title": "A Blok Koridor",
+      "thumb": "graphics/sanaltur7_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 949,
+      "cubeResolution": 3796,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot20",
+          "target": "sanaltur4",
+          "text": "A Blok Giriş",
+          "yaw": 53.271,
+          "pitch": -2.736
+        },
+        {
+          "id": "spot21",
+          "target": "sanaltur10",
+          "text": "Fizik Laboratuvarı",
+          "yaw": -1.698,
+          "pitch": -13.5971
+        },
+        {
+          "id": "spot22",
+          "target": "sanaltur9",
+          "text": "Bilgisayar Laboratuvarı",
+          "yaw": 45.954,
+          "pitch": -3.5852
+        }
+      ]
+    },
+    "sanaltur8": {
+      "id": "sanaltur8",
+      "title": "A Blok Etüt Salonu",
+      "thumb": "graphics/sanaltur8_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 952,
+      "cubeResolution": 3808,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot23",
+          "target": "sanaltur9",
+          "text": "Bilgisayar Laboratuvarı",
+          "yaw": -53.227,
+          "pitch": -8.0865
+        },
+        {
+          "id": "spot24",
+          "target": "sanaltur7",
+          "text": "A Blok Koridor",
+          "yaw": -46.16,
+          "pitch": -8.386
+        }
+      ]
+    },
+    "sanaltur9": {
+      "id": "sanaltur9",
+      "title": "Bilgisayar Laboratuvarı",
+      "thumb": "graphics/sanaltur9_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 958,
+      "cubeResolution": 3830,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot25",
+          "target": "sanaltur7",
+          "text": "A Blok Koridor",
+          "yaw": 30.841,
+          "pitch": -8.6582
+        },
+        {
+          "id": "spot26",
+          "target": "sanaltur8",
+          "text": "A Blok Etüt Salonu",
+          "yaw": 39.589,
+          "pitch": -8.6582
+        }
+      ]
+    },
+    "sanaltur10": {
+      "id": "sanaltur10",
+      "title": "Fizik Laboratuvarı",
+      "thumb": "graphics/sanaltur10_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 949,
+      "cubeResolution": 3794,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot27",
+          "target": "sanaltur7",
+          "text": "A Blok Koridor",
+          "yaw": 42.548,
+          "pitch": -8.5618
+        },
+        {
+          "id": "spot28",
+          "target": "sanaltur9",
+          "text": "Bilgisayar Laboratuvarı",
+          "yaw": 35.103,
+          "pitch": -8.8861
+        }
+      ]
+    },
+    "sanaltur11": {
+      "id": "sanaltur11",
+      "title": "Konferans Salonu",
+      "thumb": "graphics/sanaltur11_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 954,
+      "cubeResolution": 3815,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot29",
+          "target": "sanaltur4",
+          "text": "A Blok Giriş",
+          "yaw": -97.838,
+          "pitch": -8.6747
+        },
+        {
+          "id": "spot30",
+          "target": "sanaltur7",
+          "text": "A Blok Koridor",
+          "yaw": -76.216,
+          "pitch": -8.6747
+        }
+      ]
+    },
+    "sanaltur12": {
+      "id": "sanaltur12",
+      "title": "Sınıf",
+      "thumb": "graphics/sanaltur12_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 951,
+      "cubeResolution": 3802,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot31",
+          "target": "sanaltur13",
+          "text": "Mescit",
+          "yaw": -98.345,
+          "pitch": -9.5745
+        },
+        {
+          "id": "spot32",
+          "target": "sanaltur4",
+          "text": "A Blok Giriş",
+          "yaw": -89.836,
+          "pitch": -9.5745
+        }
+      ]
+    },
+    "sanaltur13": {
+      "id": "sanaltur13",
+      "title": "Mescit",
+      "thumb": "graphics/sanaltur13_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 954,
+      "cubeResolution": 3813,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot33",
+          "target": "sanaltur12",
+          "text": "Sınıf",
+          "yaw": -10.914,
+          "pitch": -3.1718
+        },
+        {
+          "id": "spot34",
+          "target": "sanaltur4",
+          "text": "A Blok Giriş",
+          "yaw": 1.832,
+          "pitch": -2.6299
+        }
+      ]
+    },
+    "sanaltur14": {
+      "id": "sanaltur14",
+      "title": "C Blok Bahçe",
+      "thumb": "graphics/sanaltur14_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 956,
+      "cubeResolution": 3823,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot35",
+          "target": "sanaltur3",
+          "text": "B Blok",
+          "yaw": 81.691,
+          "pitch": -4.9868
+        },
+        {
+          "id": "spot36",
+          "target": "sanaltur15",
+          "text": "C Blok",
+          "yaw": 123.84,
+          "pitch": -4.2717
+        }
+      ]
+    },
+    "sanaltur15": {
+      "id": "sanaltur15",
+      "title": "C Blok",
+      "thumb": "graphics/sanaltur15_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 953,
+      "cubeResolution": 3809,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot37",
+          "target": "sanaltur14",
+          "text": "C Blok Bahçe",
+          "yaw": -127.994,
+          "pitch": -9.0879
+        },
+        {
+          "id": "spot38",
+          "target": "sanaltur16",
+          "text": "Pansiyon",
+          "yaw": -46.58,
+          "pitch": -4.5119
+        },
+        {
+          "id": "spot39",
+          "target": "sanaltur3",
+          "text": "B Blok",
+          "yaw": -64.837,
+          "pitch": -4.9868
+        },
+        {
+          "id": "spot40",
+          "target": "sanaltur0",
+          "text": "Konya İmam Hatip Lisesi",
+          "yaw": -88.244,
+          "pitch": -4.5119
+        }
+      ]
+    },
+    "sanaltur16": {
+      "id": "sanaltur16",
+      "title": "Pansiyon",
+      "thumb": "graphics/sanaltur16_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 950,
+      "cubeResolution": 3798,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot41",
+          "target": "sanaltur17",
+          "text": "Yemekhane",
+          "yaw": -5.902,
+          "pitch": -12.6128
+        },
+        {
+          "id": "spot42",
+          "target": "sanaltur15",
+          "text": "C Blok",
+          "yaw": 94.426,
+          "pitch": -12.6128
+        },
+        {
+          "id": "spot43",
+          "target": "sanaltur4",
+          "text": "A Blok Giriş",
+          "yaw": 174.098,
+          "pitch": 2.7791
+        }
+      ]
+    },
+    "sanaltur17": {
+      "id": "sanaltur17",
+      "title": "Yemekhane",
+      "thumb": "graphics/sanaltur17_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 954,
+      "cubeResolution": 3813,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot44",
+          "target": "sanaltur18",
+          "text": "Pansiyon Şark Odası",
+          "yaw": 76.541,
+          "pitch": -24.4591
+        },
+        {
+          "id": "spot45",
+          "target": "sanaltur16",
+          "text": "Pansiyon",
+          "yaw": 77.009,
+          "pitch": -14.0106
+        }
+      ]
+    },
+    "sanaltur18": {
+      "id": "sanaltur18",
+      "title": "Pansiyon Şark Odası",
+      "thumb": "graphics/sanaltur18_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 953,
+      "cubeResolution": 3809,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot46",
+          "target": "sanaltur19",
+          "text": "Pansiyon Yatakhane",
+          "yaw": -64.213,
+          "pitch": -17.8613
+        },
+        {
+          "id": "spot47",
+          "target": "sanaltur17",
+          "text": "Yemekhane",
+          "yaw": -50.209,
+          "pitch": -15.0867
+        }
+      ]
+    },
+    "sanaltur19": {
+      "id": "sanaltur19",
+      "title": "Pansiyon Yatakhane",
+      "thumb": "graphics/sanaltur19_thumbnail.jpg",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "hfov": 100,
+      "tileResolution": 963,
+      "cubeResolution": 3849,
+      "maxLevel": 3,
+      "hotspots": [
+        {
+          "id": "spot48",
+          "target": "sanaltur16",
+          "text": "Pansiyon",
+          "yaw": -57.417,
+          "pitch": -14.0625
+        },
+        {
+          "id": "spot49",
+          "target": "sanaltur18",
+          "text": "Pansiyon Şark Odası",
+          "yaw": -71.253,
+          "pitch": -15.4688
+        }
+      ]
+    }
+  }
+}
