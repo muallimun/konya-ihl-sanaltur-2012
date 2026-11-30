@@ -2,7 +2,7 @@
   "use strict";
 
   const TILE_EXT = "webp";
-  const res = await fetch("tour_data.json");
+  const res = await fetch("tour_data.json?v=1e6e1fcc", { cache: "no-cache" });
   const tour = await res.json();
 
   const preloader = document.getElementById("preloader");
