@@ -2,54 +2,156 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
   <title>Konya Anadolu İmam Hatip Lisesi — Sanal Tur</title>
+  <meta name="description" content="Konya Anadolu İmam Hatip Lisesi 2012 yılına ait 20 bölümlük 360° sanal tur arşivinin modern HTML5/WebGL sürümü." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Konya Anadolu İmam Hatip Lisesi — Sanal Tur" />
+  <meta property="og:description" content="20 farklı bölüm, orijinal 2012 arayüzü ve fon müziğiyle mobil ve masaüstünde 360° sanal tur." />
+  <meta property="og:url" content="https://muallimun.github.io/konya-ihl-sanaltur-2012/" />
+  <meta property="og:image" content="https://muallimun.github.io/konya-ihl-sanaltur-2012/graphics/sanaltur0_thumbnail.jpg" />
   <link rel="stylesheet" href="assets/pannellum/pannellum.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Özel Açılış Perdesi -->
+  <div id="preloader" class="preloader" aria-hidden="false">
+    <div class="preloader-card">
+      <div class="preloader-ring"></div>
+      <div class="preloader-school">Konya Anadolu İmam Hatip Lisesi</div>
+      <div class="preloader-sub">360° Sanal Tur (2012 Arşivi) yükleniyor...</div>
+    </div>
+  </div>
+
+  <!-- 360° Panorama Sahnesi -->
   <div id="panorama" aria-label="360 Derece Sanal Tur"></div>
 
-  <!-- Sol Üst Belirgin Bölümler Butonu -->
-  <button id="btnMenuTop" class="menu-top-btn" type="button" aria-expanded="false" aria-controls="thumbDrawer">
-    <span class="menu-top-icon" aria-hidden="true">&#9776;</span>
-    <span>Bölümler (<span id="sceneCount">20</span>)</span>
+  <!-- Çekmece Arka Plan Karartması -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Sol Üst Bölümler Butonu -->
+  <button id="btnMenuTop" class="glass-btn menu-top-btn" type="button" aria-expanded="false" aria-controls="thumbDrawer">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+    <span>Bölümler</span>
+    <span id="sceneCount" class="count-pill">20</span>
   </button>
 
-  <!-- Üst Sahne Başlığı -->
+  <!-- Üst Orta Sahne Başlığı & Hızlı Geçiş -->
   <header id="sceneBadge" class="scene-badge" aria-live="polite">
-    <span class="badge-school">Konya Anadolu İmam Hatip Lisesi</span>
-    <span id="sceneTitle" class="badge-scene">Yükleniyor...</span>
+    <button id="btnPrevScene" class="nav-step-btn" type="button" title="Önceki Bölüm" aria-label="Önceki Bölüm">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <div class="badge-text">
+      <span class="badge-school">Konya Anadolu İmam Hatip Lisesi</span>
+      <div class="badge-title-row">
+        <span id="sceneTitle" class="badge-scene">Yükleniyor...</span>
+        <span id="sceneProgress" class="badge-progress">1 / 20</span>
+      </div>
+    </div>
+    <button id="btnNextScene" class="nav-step-btn" type="button" title="Sonraki Bölüm" aria-label="Sonraki Bölüm">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
   </header>
 
+  <!-- Sağ Üst Aksiyon Grubu (Teşekkür & Paylaş) -->
+  <div class="top-right-actions">
+    <button id="btnAbout" class="glass-btn action-inline-btn" type="button" title="Vefa ve Teşekkür" aria-label="Vefa ve Teşekkür">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <span class="action-label">Teşekkür</span>
+    </button>
+    <button id="btnShare" class="glass-btn action-inline-btn" type="button" title="Bu bölümün bağlantısını kopyala" aria-label="Sahne bağlantısını kopyala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+      <span class="action-label">Paylaş</span>
+    </button>
+  </div>
+
   <!-- Sol Açılır Küçük Resim Çekmecesi -->
-  <aside id="thumbDrawer" class="thumb-drawer" aria-label="Sahneler">
+  <aside id="thumbDrawer" class="thumb-drawer" aria-label="Sanal Tur Bölümleri">
     <div class="drawer-header">
-      <span>Sanal Tur Bölümleri</span>
+      <div class="drawer-title-group">
+        <span class="drawer-title">Sanal Tur Bölümleri</span>
+        <span class="drawer-subtitle">2012 Dijital Arşivi</span>
+      </div>
       <button id="drawerClose" class="drawer-close" type="button" title="Kapat" aria-label="Menüyü Kapat">&times;</button>
     </div>
+
+    <div class="drawer-search-wrap">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input id="sceneSearch" class="drawer-search" type="search" placeholder="Bölüm ara..." autocomplete="off" aria-label="Bölüm ara" />
+    </div>
+
     <div id="thumbList" class="thumb-list"></div>
+    <div id="thumbEmpty" class="thumb-empty hidden">Aramanıza uygun bölüm bulunamadı.</div>
+
+    <button id="drawerCreditBtn" class="drawer-footer" type="button" title="Vefa ve Teşekkür yazısını oku">
+      <span class="drawer-footer-tag">2012 Arşivi • Teşekkür</span>
+      <span class="drawer-footer-name">Dönemin Okul Müdürü <strong>Hüseyin Avni ERDEMİR</strong>'e teşekkürlerimizle</span>
+    </button>
+
     <button id="drawerToggle" class="drawer-strap" type="button" title="Bölümleri Aç / Kapat" aria-expanded="false">
       <img id="drawerArrow" src="graphics/arrow.png" alt="Bölümler" />
     </button>
   </aside>
 
-  <!-- Alt Kontrol Çubuğu (Orijinal menu0.png - menu12.png İkonları) -->
+  <!-- Alt Kontrol Çubuğu (Orijinal 2012 menu0.png - menu12.png İkonları) -->
   <nav id="controlBar" class="control-bar" aria-label="Sanal Tur Kontrolleri">
-    <button class="ctrl-btn" data-action="in" title="Yakınlaş" style="background-image:url('graphics/menu/menu0.png')"></button>
-    <button class="ctrl-btn" data-action="out" title="Uzaklaş" style="background-image:url('graphics/menu/menu1.png')"></button>
-    <button class="ctrl-btn" data-action="left" title="Sola Dön" style="background-image:url('graphics/menu/menu2.png')"></button>
-    <button class="ctrl-btn" data-action="right" title="Sağa Dön" style="background-image:url('graphics/menu/menu3.png')"></button>
-    <button class="ctrl-btn" data-action="up" title="Yukarı Bak" style="background-image:url('graphics/menu/menu4.png')"></button>
-    <button class="ctrl-btn" data-action="down" title="Aşağı Bak" style="background-image:url('graphics/menu/menu5.png')"></button>
+    <button class="ctrl-btn" data-action="in" title="Yakınlaş (+)" style="background-image:url('graphics/menu/menu0.png')"></button>
+    <button class="ctrl-btn" data-action="out" title="Uzaklaş (-)" style="background-image:url('graphics/menu/menu1.png')"></button>
+    <span class="ctrl-sep pan-only" aria-hidden="true"></span>
+    <button class="ctrl-btn pan-only" data-action="left" title="Sola Dön" style="background-image:url('graphics/menu/menu2.png')"></button>
+    <button class="ctrl-btn pan-only" data-action="right" title="Sağa Dön" style="background-image:url('graphics/menu/menu3.png')"></button>
+    <button class="ctrl-btn pan-only" data-action="up" title="Yukarı Bak" style="background-image:url('graphics/menu/menu4.png')"></button>
+    <button class="ctrl-btn pan-only" data-action="down" title="Aşağı Bak" style="background-image:url('graphics/menu/menu5.png')"></button>
+    <span class="ctrl-sep" aria-hidden="true"></span>
     <button class="ctrl-btn" data-action="home" title="Başlangıç Açısı" style="background-image:url('graphics/menu/menu6.png')"></button>
     <button id="btnFsOpen" class="ctrl-btn" data-action="openfs" title="Tam Ekran" style="background-image:url('graphics/menu/menu7.png')"></button>
     <button id="btnFsClose" class="ctrl-btn hidden" data-action="closefs" title="Tam Ekrandan Çık" style="background-image:url('graphics/menu/menu8.png')"></button>
-    <button id="btnSoundOn" class="ctrl-btn" data-action="soundon" title="Sesi Aç" style="background-image:url('graphics/menu/menu9.png')"></button>
-    <button id="btnSoundOff" class="ctrl-btn hidden" data-action="soundoff" title="Sesi Kapat" style="background-image:url('graphics/menu/menu10.png')"></button>
+    <button id="btnSoundOn" class="ctrl-btn" data-action="soundon" title="Fon Müziğini Aç" style="background-image:url('graphics/menu/menu9.png')"></button>
+    <button id="btnSoundOff" class="ctrl-btn hidden" data-action="soundoff" title="Fon Müziğini Kapat" style="background-image:url('graphics/menu/menu10.png')"></button>
     <button id="btnAutoOn" class="ctrl-btn" data-action="autoon" title="Otomatik Dönüşü Başlat" style="background-image:url('graphics/menu/menu11.png')"></button>
     <button id="btnAutoOff" class="ctrl-btn hidden" data-action="autooff" title="Otomatik Dönüşü Durdur" style="background-image:url('graphics/menu/menu12.png')"></button>
   </nav>
+
+  <!-- Vefa ve Teşekkür Penceresi -->
+  <div id="aboutModal" class="about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-hidden="true">
+    <div class="about-card">
+      <button id="aboutClose" class="about-close" type="button" title="Kapat" aria-label="Pencereyi Kapat">&times;</button>
+      <div class="about-badge">2012 Dijital Arşivi • Vefa ve Teşekkür</div>
+      <h2 id="aboutTitle" class="about-title">Konya Anadolu İmam Hatip Lisesi</h2>
+      <p class="about-text">
+        Bu 360° sanal tur çalışması, 2012 yılında dönemin Okul Müdürü
+        <strong class="about-honoree">Hüseyin Avni ERDEMİR</strong>'in vizyonu ve öncülüğünde hayata geçirilmiştir.
+      </p>
+      <p class="about-text">
+        Okulumuzun tarihî mekânlarını ve hatıralarını gelecek nesillere aktaran bu kıymetli çalışmanın kazandırılmasındaki değerli katkıları için
+        <strong class="about-honoree">Hüseyin Avni ERDEMİR</strong> hocamıza en içten şükran ve teşekkürlerimizi sunarız.
+      </p>
+      <div class="about-meta">
+        <span>2012 Flash (SWF) arşivi, orijinal görsel yapısı ve fon müziği korunarak modern HTML5/WebGL altyapısına aktarılmıştır.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirim -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Orijinal Fon Müziği -->
   <audio id="bgAudio" src="sounds/sound0.mp3" loop preload="metadata"></audio>

@@ -5,13 +5,22 @@
   const res = await fetch("tour_data.json");
   const tour = await res.json();
 
+  const preloader = document.getElementById("preloader");
   const sceneTitleEl = document.getElementById("sceneTitle");
+  const sceneProgressEl = document.getElementById("sceneProgress");
   const sceneCountEl = document.getElementById("sceneCount");
   const thumbListEl = document.getElementById("thumbList");
+  const thumbEmptyEl = document.getElementById("thumbEmpty");
+  const sceneSearchEl = document.getElementById("sceneSearch");
   const thumbDrawer = document.getElementById("thumbDrawer");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
   const drawerToggle = document.getElementById("drawerToggle");
   const drawerClose = document.getElementById("drawerClose");
   const btnMenuTop = document.getElementById("btnMenuTop");
+  const btnPrevScene = document.getElementById("btnPrevScene");
+  const btnNextScene = document.getElementById("btnNextScene");
+  const btnShare = document.getElementById("btnShare");
+  const toastEl = document.getElementById("toast");
   const bgAudio = document.getElementById("bgAudio");
 
   const btnFsOpen = document.getElementById("btnFsOpen");
@@ -21,21 +30,41 @@
   const btnAutoOn = document.getElementById("btnAutoOn");
   const btnAutoOff = document.getElementById("btnAutoOff");
 
-  sceneCountEl.textContent = String(tour.sceneOrder.length);
+  const totalScenes = tour.sceneOrder.length;
+  sceneCountEl.textContent = String(totalScenes);
 
   let viewer = null;
   let isAutoRotating = false;
   let introPlayed = false;
   let soundWanted = true;
   let audioStarted = false;
+  let toastTimer = null;
 
   const hashScene = window.location.hash.replace("#", "").trim();
   const startSceneId = tour.scenes[hashScene] ? hashScene : tour.firstScene;
 
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  function hidePreloader() {
+    if (preloader && !preloader.classList.contains("done")) {
+      preloader.classList.add("done");
+      preloader.setAttribute("aria-hidden", "true");
+    }
+  }
+  // Güvenlik zaman aşımı (ağ yavaşsa ekranı kilitlemez)
+  setTimeout(hidePreloader, 4500);
+
   function setDrawerOpen(open) {
     thumbDrawer.classList.toggle("open", open);
+    drawerBackdrop.classList.toggle("open", open);
     drawerToggle.setAttribute("aria-expanded", String(open));
     btnMenuTop.setAttribute("aria-expanded", String(open));
+    drawerBackdrop.setAttribute("aria-hidden", String(!open));
   }
 
   function toggleDrawer() {
@@ -45,30 +74,88 @@
   drawerToggle.addEventListener("click", toggleDrawer);
   btnMenuTop.addEventListener("click", toggleDrawer);
   drawerClose.addEventListener("click", () => setDrawerOpen(false));
+  drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
 
+  // Tıklanabilir birleşik geçiş noktası (İkon + Etiket birlikte)
   function createHotspotElement(hotSpotDiv, args) {
-    hotSpotDiv.setAttribute("tabindex", "0");
-    hotSpotDiv.setAttribute("role", "button");
-    hotSpotDiv.setAttribute("aria-label", args.text);
+    const hit = document.createElement("div");
+    hit.className = "hotspot-hit";
+    hit.setAttribute("tabindex", "0");
+    hit.setAttribute("role", "button");
+    hit.setAttribute("aria-label", `${args.text} bölümüne git`);
+
+    const iconWrap = document.createElement("div");
+    iconWrap.className = "hotspot-icon-wrap";
+
+    const pulse = document.createElement("span");
+    pulse.className = "hotspot-pulse";
+    iconWrap.appendChild(pulse);
 
     const sprite = document.createElement("div");
     sprite.className = "hotspot-sprite";
-    hotSpotDiv.appendChild(sprite);
+    iconWrap.appendChild(sprite);
 
-    const tip = document.createElement("div");
+    const tip = document.createElement("span");
     tip.className = "hotspot-tooltip";
-    tip.textContent = args.text;
-    hotSpotDiv.appendChild(tip);
+    tip.innerHTML = `<span class="hotspot-label">${args.text}</span><span class="hotspot-arrow" aria-hidden="true">&#8594;</span>`;
 
-    hotSpotDiv.addEventListener("keydown", (e) => {
+    hit.appendChild(iconWrap);
+    hit.appendChild(tip);
+    hotSpotDiv.appendChild(hit);
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let lastTouchNav = 0;
+
+    // Pannellum sürükleme katmanının tıklamayı/imleci yakalamasını engelle
+    hit.addEventListener("mousedown", (e) => {
+      e.stopPropagation();
+    });
+    hit.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+    });
+
+    hit.addEventListener(
+      "touchstart",
+      (e) => {
+        e.stopPropagation();
+        if (e.touches && e.touches[0]) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      },
+      { passive: true }
+    );
+
+    hit.addEventListener("touchend", (e) => {
+      e.stopPropagation();
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      const dist = Math.hypot(t.clientX - touchStartX, t.clientY - touchStartY);
+      if (dist < 14) {
+        e.preventDefault();
+        lastTouchNav = Date.now();
+        loadScene(args.target);
+      }
+    });
+
+    hit.addEventListener("click", (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      if (Date.now() - lastTouchNav < 400) return;
+      loadScene(args.target);
+    });
+
+    hit.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
+        e.stopPropagation();
         loadScene(args.target);
       }
     });
   }
 
-  // Pannellum sahne sözlüğü
+  // Pannellum sahne sözlüğü (type:"info" ile çift tetiklenme önlenir, geçişi biz yönetiriz)
   const pannellumScenes = {};
   for (const sid of tour.sceneOrder) {
     const s = tour.scenes[sid];
@@ -93,8 +180,7 @@
       hotSpots: s.hotspots.map((hs) => ({
         pitch: hs.pitch,
         yaw: hs.yaw,
-        type: "scene",
-        sceneId: hs.target,
+        type: "info",
         cssClass: "custom-hotspot",
         createTooltipFunc: createHotspotElement,
         createTooltipArgs: { text: hs.text, target: hs.target },
@@ -105,7 +191,7 @@
   viewer = pannellum.viewer("panorama", {
     default: {
       firstScene: startSceneId,
-      sceneFadeDuration: 900,
+      sceneFadeDuration: 850,
       autoLoad: true,
       showControls: false,
       compass: false,
@@ -122,7 +208,10 @@
   function updateUIForScene(sid) {
     const s = tour.scenes[sid];
     if (!s) return;
+    const idx = tour.sceneOrder.indexOf(sid);
+
     sceneTitleEl.textContent = s.title;
+    sceneProgressEl.textContent = `${idx + 1} / ${totalScenes}`;
     document.title = `${s.title} — ${tour.tourTitle}`;
 
     if (window.location.hash !== `#${sid}`) {
@@ -132,7 +221,9 @@
     document.querySelectorAll(".thumb-item").forEach((el) => {
       const active = el.dataset.scene === sid;
       el.classList.toggle("active", active);
-      if (active) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (active && thumbDrawer.classList.contains("open")) {
+        el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
     });
   }
 
@@ -142,33 +233,83 @@
     viewer.loadScene(sid, s.pitch, s.yaw, s.hfov);
     updateUIForScene(sid);
     if (isAutoRotating) {
-      setTimeout(() => viewer.startAutoRotate(-5), 1000);
+      setTimeout(() => viewer.startAutoRotate(-5), 950);
     }
   }
 
-  // Küçük resim listesi
-  for (const sid of tour.sceneOrder) {
+  function stepScene(delta) {
+    const currentId = viewer.getScene() || startSceneId;
+    const idx = tour.sceneOrder.indexOf(currentId);
+    const nextIdx = (idx + delta + totalScenes) % totalScenes;
+    loadScene(tour.sceneOrder[nextIdx]);
+  }
+
+  btnPrevScene.addEventListener("click", () => stepScene(-1));
+  btnNextScene.addEventListener("click", () => stepScene(1));
+
+  // Bölüm bağlantısını kopyala
+  btnShare.addEventListener("click", async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const tmp = document.createElement("textarea");
+        tmp.value = url;
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        tmp.remove();
+      }
+      showToast("Bölüm bağlantısı kopyalandı");
+    } catch {
+      showToast("Bağlantı adres çubuğundan kopyalanabilir");
+    }
+  });
+
+  // Sol küçük resim listesini oluştur
+  const thumbButtons = [];
+  tour.sceneOrder.forEach((sid, idx) => {
     const s = tour.scenes[sid];
+    const numStr = String(idx + 1).padStart(2, "0");
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "thumb-item";
     btn.dataset.scene = sid;
+    btn.dataset.search = `${numStr} ${s.title}`.toLocaleLowerCase("tr-TR");
     btn.innerHTML = `
-      <img src="${s.thumb}" alt="${s.title}" loading="lazy" />
+      <div class="thumb-img-wrap">
+        <img src="${s.thumb}" alt="${s.title}" loading="lazy" />
+        <span class="thumb-num">${numStr}</span>
+      </div>
       <span class="thumb-caption">${s.title}</span>
     `;
     btn.addEventListener("click", () => {
       loadScene(sid);
-      if (window.innerWidth <= 768) {
-        setDrawerOpen(false);
-      }
+      setDrawerOpen(false);
     });
     thumbListEl.appendChild(btn);
-  }
+    thumbButtons.push(btn);
+  });
+
+  // Bölüm arama filtresi
+  sceneSearchEl.addEventListener("input", () => {
+    const q = sceneSearchEl.value.trim().toLocaleLowerCase("tr-TR");
+    let visibleCount = 0;
+    for (const btn of thumbButtons) {
+      const match = !q || btn.dataset.search.includes(q);
+      btn.classList.toggle("hidden", !match);
+      if (match) visibleCount++;
+    }
+    thumbEmptyEl.classList.toggle("hidden", visibleCount > 0);
+  });
 
   viewer.on("scenechange", (sid) => updateUIForScene(sid));
 
   viewer.on("load", () => {
+    hidePreloader();
     const currentId = viewer.getScene();
     updateUIForScene(currentId);
 
@@ -176,24 +317,26 @@
       introPlayed = true;
       const s = tour.scenes[currentId];
       setTimeout(() => {
-        viewer.lookAt(s.pitch, s.yaw, s.hfov, 2400);
-        setTimeout(() => setAutoRotate(true), 2500);
-      }, 500);
+        viewer.lookAt(s.pitch, s.yaw, s.hfov, 2300);
+        setTimeout(() => setAutoRotate(true, false), 2400);
+      }, 450);
     } else if (isAutoRotating) {
       viewer.startAutoRotate(-5);
     }
   });
 
-  function setAutoRotate(enabled) {
+  function setAutoRotate(enabled, notify = true) {
     isAutoRotating = enabled;
     if (enabled) {
       viewer.startAutoRotate(-5);
       btnAutoOn.classList.add("hidden");
       btnAutoOff.classList.remove("hidden");
+      if (notify) showToast("Otomatik dönüş başlatıldı");
     } else {
       viewer.stopAutoRotate();
       btnAutoOn.classList.remove("hidden");
       btnAutoOff.classList.add("hidden");
+      if (notify) showToast("Otomatik dönüş durduruldu");
     }
   }
 
@@ -202,26 +345,34 @@
     btnSoundOff.classList.toggle("hidden", !playing);
   }
 
-  async function playMusic() {
+  async function playMusic(notify = false) {
     soundWanted = true;
     try {
       await bgAudio.play();
       audioStarted = true;
       syncSoundButtons(true);
+      if (notify) showToast("Fon müziği açıldı");
     } catch {
       syncSoundButtons(false);
     }
   }
 
-  function stopMusic() {
+  function stopMusic(notify = false) {
     soundWanted = false;
+    audioStarted = true;
     bgAudio.pause();
     syncSoundButtons(false);
+    if (notify) showToast("Fon müziği kapatıldı");
   }
 
-  function unlockAudioOnFirstGesture() {
+  function unlockAudioOnFirstGesture(e) {
+    if (e.target && e.target.closest && e.target.closest("#controlBar")) {
+      window.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
+      window.removeEventListener("keydown", unlockAudioOnFirstGesture);
+      return;
+    }
     if (soundWanted && !audioStarted) {
-      playMusic();
+      playMusic(false);
     }
     window.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
     window.removeEventListener("keydown", unlockAudioOnFirstGesture);
@@ -230,7 +381,7 @@
   window.addEventListener("keydown", unlockAudioOnFirstGesture, { passive: true });
   syncSoundButtons(false);
 
-  // iPhone Safari gibi tam ekran desteklemeyen cihazlarda butonu gizle
+  // Tam ekran desteği (iPhone Safari gibi desteklemeyen cihazlarda gizle)
   const canFullscreen = Boolean(
     document.fullscreenEnabled ||
     document.webkitFullscreenEnabled ||
@@ -251,7 +402,7 @@
   document.addEventListener("fullscreenchange", syncFullscreenButtons);
   document.addEventListener("webkitfullscreenchange", syncFullscreenButtons);
 
-  // Basılı tutmalı hareketler
+  // Basılı tutmalı sürekli hareketler
   let activeMoveAction = null;
   let rafId = null;
 
@@ -289,7 +440,7 @@
     if (continuousActions.has(action)) {
       btn.addEventListener("pointerdown", (e) => {
         e.preventDefault();
-        if (isAutoRotating) setAutoRotate(false);
+        if (isAutoRotating) setAutoRotate(false, false);
         activeMoveAction = action;
         moveStep();
       });
@@ -307,19 +458,26 @@
         } else if (action === "closefs") {
           (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
         } else if (action === "soundon") {
-          playMusic();
+          playMusic(true);
         } else if (action === "soundoff") {
-          stopMusic();
+          stopMusic(true);
         } else if (action === "autoon") {
-          setAutoRotate(true);
+          setAutoRotate(true, true);
         } else if (action === "autooff") {
-          setAutoRotate(false);
+          setAutoRotate(false, true);
         }
       });
     }
   });
 
   window.addEventListener("keydown", (e) => {
+    if (document.activeElement === sceneSearchEl) {
+      if (e.key === "Escape") {
+        sceneSearchEl.blur();
+        setDrawerOpen(false);
+      }
+      return;
+    }
     if (e.key === "Escape") setDrawerOpen(false);
     if (e.key.toLowerCase() === "m") toggleDrawer();
   });
@@ -332,4 +490,47 @@
   });
 
   updateUIForScene(startSceneId);
+
+  // === Vefa ve Teşekkür Penceresi ===
+  const aboutModal = document.getElementById("aboutModal");
+  const btnAbout = document.getElementById("btnAbout");
+  const aboutClose = document.getElementById("aboutClose");
+  const drawerCreditBtn = document.getElementById("drawerCreditBtn");
+
+  function setAboutOpen(open) {
+    if (!aboutModal) return;
+    aboutModal.classList.toggle("open", open);
+    aboutModal.setAttribute("aria-hidden", String(!open));
+  }
+
+  if (btnAbout) {
+    btnAbout.addEventListener("click", () => {
+      setDrawerOpen(false);
+      setAboutOpen(true);
+    });
+  }
+
+  if (drawerCreditBtn) {
+    drawerCreditBtn.addEventListener("click", () => {
+      setDrawerOpen(false);
+      setAboutOpen(true);
+    });
+  }
+
+  if (aboutClose) {
+    aboutClose.addEventListener("click", () => setAboutOpen(false));
+  }
+
+  if (aboutModal) {
+    aboutModal.addEventListener("click", (e) => {
+      if (e.target === aboutModal) setAboutOpen(false);
+    });
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && aboutModal && aboutModal.classList.contains("open")) {
+      setAboutOpen(false);
+    }
+  });
+
 })();

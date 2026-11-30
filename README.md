@@ -53,3 +53,7 @@ Mevcut bir web sayfasının içine yerleştirmek için:
 
 - **Görüntüleme Motoru:** [Pannellum 2.5.6](https://pannellum.org/) (MIT Lisansı)
 - **Arşiv Kaynağı:** 2012 tarihli Kolor Panotour / krpano SWF sanal tur paketi
+
+## Vefa ve Teşekkür
+
+Bu 360° sanal tur çalışması, 2012 yılında dönemin Konya Anadolu İmam Hatip Lisesi Müdürü **Hüseyin Avni ERDEMİR**'in vizyonu ve öncülüğünde hayata geçirilmiştir. Okulun tarihî dokusunu ve hafızasını gelecek nesillere taşıyan bu kıymetli eserin ortaya çıkmasındaki değerli katkıları için **Hüseyin Avni ERDEMİR** hocamıza teşekkürlerimizi sunarız.
