@@ -450,8 +450,20 @@
     } else {
       btn.addEventListener("click", () => {
         if (action === "home") {
-          const s = tour.scenes[viewer.getScene()];
-          if (s) viewer.lookAt(s.pitch, s.yaw, s.hfov, 800);
+          const firstId = tour.firstScene;
+          const firstScene = tour.scenes[firstId];
+          setDrawerOpen(false);
+          if (viewer.getScene() !== firstId) {
+            loadScene(firstId);
+            showToast("Başlangıç noktasına dönüldü");
+          } else if (firstScene) {
+            if (isAutoRotating) viewer.stopAutoRotate();
+            viewer.lookAt(firstScene.pitch, firstScene.yaw, firstScene.hfov, 800);
+            if (isAutoRotating) {
+              setTimeout(() => viewer.startAutoRotate(-5), 900);
+            }
+            showToast("Başlangıç açısına dönüldü");
+          }
         } else if (action === "openfs") {
           const el = document.documentElement;
           (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
